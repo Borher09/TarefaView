@@ -1,0 +1,27 @@
+﻿@model atividadeView.Models.ProdutoLoja
+
+@{
+    ViewData["Title"] = "Detalhes do Produto";
+}
+
+<div class="container">
+    <h1>@Model.NomeProduto</h1>
+    <hr />
+    
+    <ul>
+        <li><strong>Código:</strong> @Model.Id</li>
+        <li><strong>Descrição:</strong> @Model.Descricao</li>
+        <li><strong>Preço:</strong> @Model.Preco.ToString("C")</li>
+    </ul>
+
+    <div class="status-estoque">
+        @if (Model.PossuiEstoque)
+        {
+            <p > Disponível para compra</p>
+        }
+        else
+        {
+            <p > Esgotado!</p>
+        }
+    </div>
+</div>
